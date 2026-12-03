@@ -1,0 +1,40 @@
+/* The one marquee on the page: a tilted cobalt band of capabilities, speed follows scroll. */
+
+.marquee {
+  position: relative;
+  z-index: 2;
+  margin-block: clamp(1rem, 3vw, 2.5rem);
+  transform: rotate(-2.2deg);
+  background: var(--panel);
+  color: #fff;
+  box-shadow: 0 30px 60px -30px rgb(47 75 255 / 0.6);
+  overflow: hidden;
+  border-block: 1px solid rgb(255 255 255 / 0.15);
+}
+.marquee__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.marquee__set {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  padding: clamp(0.9rem, 1.5vw, 1.25rem) clamp(0.5rem, 1vw, 0.9rem);
+  white-space: nowrap;
+}
+.marquee span {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 1rem + 2.2vw, 2.6rem);
+  letter-spacing: -0.04em;
+}
+.marquee i {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  padding: 0.3em 0.7em;
+  border-radius: var(--r-pill);
+  background: rgb(255 255 255 / 0.14);
+  color: rgb(255 255 255 / 0.92);
+}

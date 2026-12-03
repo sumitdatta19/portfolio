@@ -1,0 +1,127 @@
+/* Insides of the workflow, custom values and funnel tiles (js/tiles.js drives them). */
+
+/* workflows: four nodes on a wire with a travelling pulse */
+.flow {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-block: var(--s-4) var(--s-2);
+}
+.flow__wire {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  top: 50%;
+  height: 2px;
+  background: var(--line-strong);
+}
+.flow__pulse {
+  /* full-width carrier moved by xPercent; the dot is its left edge */
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 0;
+}
+.flow__pulse::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: -7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 6px var(--accent-soft), 0 0 22px var(--accent);
+}
+.flow__node {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  color: var(--ink-2);
+  transition: border-color var(--t-fast), color var(--t-fast), background-color var(--t-fast);
+}
+.flow__node.is-on {
+  border-color: var(--accent);
+  color: var(--accent-on);
+  background: var(--accent);
+}
+
+/* custom values: one template line that flips between raw and rendered */
+.tmpl {
+  margin-top: auto;
+  padding: var(--s-5);
+  border-radius: var(--r-card);
+  background: #10131c;
+  color: #eef0f6;
+  position: relative;
+}
+.tmpl__mode {
+  position: absolute;
+  top: var(--s-3);
+  right: var(--s-4);
+  color: #9aa8ff;
+}
+.tmpl__line {
+  font-size: clamp(1.1rem, 0.9rem + 1vw, 1.6rem);
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+  padding-top: var(--s-3);
+}
+.tmpl__v {
+  color: #a6e3c0;
+}
+.tmpl.is-raw .tmpl__v {
+  color: #9aa8ff;
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+}
+
+/* funnel: three narrowing steps with leads dropping through */
+.funnel {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: var(--s-3);
+}
+.funnel__step {
+  width: var(--w);
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  position: relative;
+  z-index: 1;
+}
+.funnel__step:last-of-type {
+  background: var(--accent);
+  color: var(--accent-on);
+}
+.funnel__drops {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.drop {
+  position: absolute;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--accent-ink);
+  box-shadow: 0 0 10px var(--accent);
+}
