@@ -1,0 +1,87 @@
+/* Contact: the loudest type on the page (kinetic, reacts to the cursor), then the footer. */
+
+.contact {
+  position: relative;
+  padding-top: clamp(5rem, 3rem + 9vw, 11rem);
+  overflow: hidden;
+  isolation: isolate;
+}
+.contact::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -40%;
+  width: 140%;
+  height: 90%;
+  transform: translateX(-50%);
+  background: radial-gradient(50% 50% at 50% 50%, var(--accent-soft), transparent 70%);
+  z-index: -1;
+}
+.contact__title {
+  font-size: var(--step-6);
+  font-weight: 800;
+  letter-spacing: -0.048em;
+  line-height: 1.02;
+  max-width: 13ch;
+}
+.contact__title .kinetic .w {
+  display: inline-block;
+  white-space: nowrap;
+}
+.contact__title .mf {
+  color: var(--accent);
+}
+.contact__line {
+  margin-top: var(--s-6);
+  font-size: var(--step-2);
+  color: var(--ink-2);
+  max-width: 40ch;
+}
+.contact__actions {
+  margin-top: var(--s-6);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+.btn--xl {
+  min-height: 56px;
+  padding: 0 var(--s-6);
+  font-size: 1.05rem;
+}
+.contact__mail {
+  margin-top: var(--s-5);
+  color: var(--ink-3);
+  user-select: all;
+}
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  margin-top: clamp(4rem, 3rem + 5vw, 8rem);
+  padding-block: var(--s-5);
+  background: linear-gradient(var(--line), var(--line)) var(--gutter) 0 / calc(100% - 2 * var(--gutter)) 1px no-repeat;
+  font-size: 0.9rem;
+  color: var(--ink-3);
+}
+.foot__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+.foot__brand .logo {
+  width: 28px;
+  height: 28px;
+}
+.foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink-2);
+}

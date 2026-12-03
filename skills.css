@@ -1,0 +1,165 @@
+/* Skills: a six-cell bento of live tiles with a cursor spotlight border. Tile insides live in tiles.css. */
+
+.bento {
+  margin-top: var(--s-7);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    "pipe pipe bots"
+    "dash flow bots"
+    "values values funnel";
+  gap: var(--s-4);
+}
+.tile--pipe { grid-area: pipe; }
+.tile--bots { grid-area: bots; }
+.tile--dash { grid-area: dash; }
+.tile--flow { grid-area: flow; }
+.tile--values { grid-area: values; }
+.tile--funnel { grid-area: funnel; }
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-5);
+  border-radius: var(--r-panel);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  isolation: isolate;
+  transition: translate var(--t-med) var(--ease-out), box-shadow var(--t-med);
+}
+.tile::before {
+  /* spotlight border: a cobalt ring that follows the cursor */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, -20%), var(--accent), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity var(--t-med);
+  pointer-events: none;
+}
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, -20%), var(--accent-soft), transparent 70%);
+  opacity: 0;
+  transition: opacity var(--t-med);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover {
+    translate: 0 -4px;
+    box-shadow: var(--shadow);
+  }
+  .tile:hover::before,
+  .tile:hover::after {
+    opacity: 1;
+  }
+}
+.tile__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+.tile__head h3 {
+  font-size: var(--step-2);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.tile__key {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  padding: 0.2em 0.55em;
+  border-radius: 0.4em;
+}
+.tile__desc {
+  color: var(--ink-2);
+  font-size: 0.95rem;
+  max-width: 40ch;
+}
+.tile__foot {
+  margin-top: auto;
+  color: var(--ink-3);
+}
+.tile__btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  padding: 0 var(--s-4);
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  cursor: pointer;
+  font-weight: 550;
+  font-size: 0.9rem;
+  transition: border-color var(--t-fast), background-color var(--t-fast), transform var(--t-fast);
+}
+.tile__btn:hover {
+  border-color: var(--accent);
+}
+.tile__btn:active {
+  transform: scale(0.97);
+}
+
+.kit {
+  margin-top: var(--s-7);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4) var(--s-6);
+}
+.kit__label {
+  font-weight: 600;
+}
+.kit__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+.kit__list li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--s-2);
+  padding: 0.55rem 1rem;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.kit__list span {
+  color: var(--ink-3);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 1000px) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "pipe pipe"
+      "dash flow"
+      "bots funnel"
+      "values values";
+  }
+}
+@media (max-width: 640px) {
+  .bento {
+    grid-template-columns: 1fr;
+    grid-template-areas: "pipe" "bots" "dash" "flow" "values" "funnel";
+  }
+}

@@ -1,0 +1,127 @@
+/* Design tokens. Primitive values first, then semantic roles per theme. */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("../assets/fonts/geist-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../assets/fonts/geist-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  /* primitives */
+  --cobalt-300: #b3bdff;
+  --cobalt-400: #8796ff;
+  --cobalt-500: #2f4bff;
+  --cobalt-600: #1f37e0;
+  --cobalt-700: #1726a8;
+  --cobalt-900: #0b1250;
+
+  /* type */
+  --font-display: "Bricolage Grotesque", "Geist", system-ui, sans-serif;
+  --font-body: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --step--1: 0.8125rem;
+  --step-0: 1rem;
+  --step-1: 1.1875rem;
+  --step-2: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
+  --step-3: clamp(1.9rem, 1.4rem + 2.2vw, 3rem);
+  --step-4: clamp(2.6rem, 1.6rem + 4.4vw, 5rem);
+  --step-5: clamp(4rem, 2.1rem + 7.6vw, 8.25rem);
+  --step-6: clamp(4.2rem, 1.6rem + 10vw, 10.5rem);
+
+  /* space (4pt base) */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --s-10: 8rem;
+  --gutter: clamp(1.25rem, 0.6rem + 3vw, 3rem);
+  --max: 1240px;
+
+  /* shape */
+  --r-panel: 28px;
+  --r-card: 14px;
+  --r-pill: 999px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --t-fast: 160ms;
+  --t-med: 260ms;
+
+  /* layers */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-header: 40;
+  --z-grain: 60;
+}
+
+/* light (default) */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f5f7;
+  --bg-2: #e9ecf1;
+  --surface: #ffffff;
+  --ink: #14161b;
+  --ink-2: #4a505c;
+  --ink-3: #5c6370;
+  --line: #d6dae2;
+  --line-strong: #b9bfcb;
+  --accent: var(--cobalt-500);
+  --accent-ink: var(--cobalt-700);
+  --accent-soft: #e4e8ff;
+  --accent-on: #ffffff;
+  --panel: var(--cobalt-500);
+  --panel-deep: var(--cobalt-700);
+  --ok: #12804a;
+  --ok-soft: #dcf3e6;
+  --err: #b0261a;
+  --err-soft: #fde4e0;
+  --shadow: 0 24px 60px -28px rgb(23 38 168 / 0.35);
+  --grain-opacity: 0.05;
+  --logo-d: #2f4bff;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d0f14;
+  --bg-2: #151821;
+  --surface: #191c26;
+  --ink: #eceef3;
+  --ink-2: #a9afbd;
+  --ink-3: #8a91a1;
+  --line: #2a2e3b;
+  --line-strong: #3b4152;
+  --accent: var(--cobalt-400);
+  --accent-ink: var(--cobalt-300);
+  --accent-soft: rgb(135 150 255 / 0.14);
+  --accent-on: #0b1250;
+  --panel: #2238d6;
+  --panel-deep: var(--cobalt-900);
+  --ok: #43d08b;
+  --ok-soft: rgb(67 208 139 / 0.14);
+  --err: #ff7a6b;
+  --err-soft: rgb(255 122 107 / 0.14);
+  --shadow: 0 30px 70px -30px rgb(0 0 0 / 0.7);
+  --grain-opacity: 0.07;
+  --logo-d: #5b6eff;
+}

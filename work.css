@@ -1,0 +1,188 @@
+/* Work: the internship as a pipeline. Default = stacked board; .is-pan (desktop + motion) = pinned
+   horizontal lane that scroll pushes sideways while a lead token rides the wire. */
+
+.work {
+  position: relative;
+  background: color-mix(in srgb, var(--bg-2) 78%, transparent);
+  border-block: 1px solid var(--line);
+  padding-block: clamp(4.5rem, 3rem + 7vw, 9rem);
+}
+.work__track {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.work__meta {
+  color: var(--ink-2);
+  margin-bottom: var(--s-4);
+}
+.work__meta strong {
+  color: var(--ink);
+}
+.work__meta a {
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+}
+.work__hint {
+  margin-top: var(--s-5);
+  color: var(--ink-2);
+  font-size: var(--step-1);
+  max-width: 30ch;
+}
+.work__lane {
+  position: relative;
+  margin-top: var(--s-7);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s-4);
+  align-items: start;
+}
+.lane__wire {
+  display: none;
+}
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-3);
+  border-radius: calc(var(--r-card) + 6px);
+  background: color-mix(in srgb, var(--bg) 75%, transparent);
+  border: 1px dashed var(--line-strong);
+}
+.stage__name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--s-2) var(--s-2) var(--s-1);
+  font-weight: 650;
+}
+.stage__count {
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: var(--r-pill);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+.card {
+  position: relative;
+  padding: var(--s-4);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 24px -18px rgb(20 30 80 / 0.45);
+  transition: translate var(--t-med) var(--ease-out), rotate var(--t-med) var(--ease-out), box-shadow var(--t-med), border-color var(--t-fast);
+}
+.card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent);
+}
+.card:hover {
+  translate: 0 -3px;
+  rotate: -0.4deg;
+  border-color: var(--accent);
+  box-shadow: 0 22px 34px -22px rgb(20 30 80 / 0.55);
+}
+.card h3 {
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.card p {
+  margin-top: var(--s-2);
+  color: var(--ink-2);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* pinned horizontal mode */
+.work.is-pan {
+  padding-block: 0;
+}
+.work.is-pan .work__pin {
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.work.is-pan .work__track {
+  max-width: none;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(3rem, 6vw, 7rem);
+  width: max-content;
+  padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))) 12vw;
+  will-change: transform;
+}
+.work.is-pan .work__intro {
+  width: min(520px, 40vw);
+  flex: none;
+}
+.work.is-pan .work__lane {
+  margin-top: 0;
+  display: flex;
+  gap: var(--s-6);
+  padding-top: 56px;
+}
+.work.is-pan .stage {
+  width: 330px;
+  flex: none;
+}
+.work.is-pan .lane__wire {
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 18px;
+  height: 2px;
+  background: var(--line-strong);
+  border-radius: 2px;
+}
+.lane__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+.lane__token {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 0;
+}
+.lane__token::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: -9px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 7px var(--accent-soft), 0 0 30px var(--accent);
+}
+.stage.is-lit {
+  border-style: solid;
+  border-color: var(--accent);
+}
+
+@media (max-width: 1000px) {
+  .work__lane { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .work__lane { grid-template-columns: 1fr; }
+}
